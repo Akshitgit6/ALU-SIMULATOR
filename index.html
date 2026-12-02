@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Bit ALU Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <header>
+        <div class="logo">ALU</div>
+        <div>
+            <h1>8-Bit ALU Simulator</h1>
+            <p>Arithmetic and Logic Unit | Computer Organization Project</p>
+        </div>
+        <span class="status">● SYSTEM READY</span>
+    </header>
+    <main class="main-grid">
+        <section class="card">
+            <h2>01. Input Registers</h2>
+            <div class="inputs">
+                <div>
+                    <label>INPUT A (0–255)</label>
+                    <input type="number" id="a" min="0" max="255" value="12">
+                    <div class="binary-input" id="abin">00001100</div>
+                </div>
+                <div>
+                    <label>INPUT B (0–255)</label>
+                    <input type="number" id="b" min="0" max="255" value="10">
+                    <div class="binary-input" id="bbin">00001010</div>
+                </div>
+            </div>
+            <h2 class="operation-heading">02. Select Operation</h2>
+            <div class="operations">
+                <button class="op active" data-op="ADD">ADD<small>A + B</small></button>
+                <button class="op" data-op="SUB">SUB<small>A - B</small></button>
+                <button class="op" data-op="INC">INC<small>A + 1</small></button>
+                <button class="op" data-op="DEC">DEC<small>A - 1</small></button>
+                <button class="op" data-op="AND">AND<small>A & B</small></button>
+                <button class="op" data-op="OR">OR<small>A | B</small></button>
+                <button class="op" data-op="XOR">XOR<small>A ^ B</small></button>
+                <button class="op" data-op="NOT">NOT<small>~A</small></button>
+                <button class="op" data-op="NAND">NAND<small>NOT AND</small></button>
+                <button class="op" data-op="NOR">NOR<small>NOT OR</small></button>
+            </div>
+            <div class="buttons">
+                <button id="calculate" class="calculate">▶ EXECUTE ALU</button>
+                <button id="reset" class="reset">RESET</button>
+            </div>
+            <p id="error"></p>
+        </section>
+        <section class="card">
+            <h2>03. ALU Output</h2>
+            <div class="result-box">
+                <label>DECIMAL RESULT</label>
+                <h1 id="decimal">22</h1>
+                <label>BINARY RESULT (8-BIT)</label>
+                <h2 id="binary">00010110</h2>
+                <span id="operationName">ADD - Addition</span>
+            </div>
+            <h2>Status Flags</h2>
+            <div class="flags">
+                <div><strong id="carry">0</strong><small>CARRY</small></div>
+                <div><strong id="borrow">0</strong><small>BORROW</small></div>
+                <div><strong id="zero">0</strong><small>ZERO</small></div>
+                <div><strong id="sign">0</strong><small>SIGN</small></div>
+                <div><strong id="overflow">0</strong><small>OVERFLOW</small></div>
+            </div>
+            <p class="flag-info">Flags update automatically after every operation.</p>
+        </section>
+    </main>
+    <div class="bottom-grid">
+        <section class="card">
+            <h2>04. ALU Architecture</h2>
+            <div class="architecture">
+                <div class="block">INPUT A</div>
+                <div class="block">INPUT B</div>
+            </div>
+            <div class="arrow">↓</div>
+            <div class="block alu-block">
+                ALU PROCESSING UNIT
+                <small>Arithmetic Unit + Logic Unit</small>
+            </div>
+            <div class="arrow">↓</div>
+            <div class="architecture">
+                <div class="block">CONTROL UNIT</div>
+                <div class="block">OUTPUT UNIT</div>
+                <div class="block">STATUS FLAGS</div>
+            </div>
+            <h3>Execution Steps</h3>
+            <ol id="steps">
+                <li>Input A = 12 and B = 10.</li>
+                <li>ADD operation selected.</li>
+                <li>ALU calculates 12 + 10.</li>
+                <li>Output = 22.</li>
+            </ol>
+        </section>
+        <section class="card">
+            <h2>05. Logic Truth Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>AND</th>
+                        <th>OR</th>
+                        <th>XOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+                </tbody>
+            </table>
+            <h3>Operation History</h3>
+            <div id="history"></div>
+        </section>
+    </div>
+    <footer>
+        ALU SIMULATOR | HTML • CSS • JAVASCRIPT
+    </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
